@@ -5,5 +5,5 @@ import android.net.VpnService
 
 object VpnUtil {
     @JvmStatic
-    fun isVpnProfileInstalled(context: Context) = VpnService.prepare(context.applicationContext) == null
+    fun isVpnProfileInstalled(context: Context): Boolean = VpnService.prepare(context.applicationContext) == null
 }

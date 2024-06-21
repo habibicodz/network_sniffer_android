@@ -3,6 +3,8 @@ package com.habibicodz.networksniffer.ui.activities
 import android.content.Intent
 import android.net.VpnService
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -63,10 +65,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun runVpnService() {
         if (established()) {
-            startService(
-                Intent(applicationContext, ProxySniffService::class.java)
-            )
-
+            startService(Intent(applicationContext, ProxySniffService::class.java))
             return
         }
 
@@ -86,9 +85,10 @@ class MainActivity : AppCompatActivity() {
     )
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == PermissionCode.VPN_INSTALL_PROFILE_CODE) {
-            checkFragments()
-        }
+
+        Log.d("analyze","RequestCode: $requestCode  \nresultCode: $resultCode \ndata: ${data.toString()} VpnInstalled: \n${VpnUtil.isVpnProfileInstalled(applicationContext)}")
+
+        checkFragments()
     }
 
     private fun checkFragments() {
@@ -96,6 +96,10 @@ class MainActivity : AppCompatActivity() {
             VpnMainFragment()
         } else {
             InstallProfileFragment()
+        }
+
+        if (fragment is InstallProfileFragment && binding.fragmentContainerView.findViewById<View>(R.id.install_btn) != null) {
+            return
         }
 
         supportFragmentManager
